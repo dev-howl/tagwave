@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tagwave songs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--side:#fff;--sel:#FCEBEC;--ac:#C81D48;--ach:#A9163B;--pill:#F8E5E8;--bd:#E8D5D8;--dash:#F1C7CE;--tx:#1A1617;--tx2:#7A6E72}
+:root[data-theme="dark"]{--side:#171112;--sel:#33191F;--ac:#E03A62;--pill:#3A1D25;--bd:#3A2A2E;--dash:#6A3440;--tx:#F6ECEE;--tx2:#A8999E}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:transparent;overflow:hidden}
+body{padding:6px 0 6px 6px;font:13px Inter,"Segoe UI",system-ui,sans-serif;color:var(--tx);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.pn{height:100%;background:var(--side);border-radius:18px;box-shadow:0 0 0 1px var(--bd);display:flex;flex-direction:column;gap:8px;padding:16px 14px 14px;opacity:0;transform:translateX(26px);transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.pn.in{opacity:1;transform:none}
+.hd{display:flex;gap:10px;align-items:center}.ico{width:42px;height:42px;border-radius:13px;background:var(--pill);color:var(--ac);display:grid;place-items:center;flex:none}
+.hd div.t{flex:1;min-width:0}.hd b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd span{font-size:11.5px;color:var(--tx2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up{width:36px;height:36px;border-radius:12px;border:1px solid var(--dash);background:none;color:var(--ac);display:grid;place-items:center;flex:none}
+.q{height:38px;border:1px solid var(--dash);border-radius:12px;background:transparent;padding:0 12px;width:100%}.q::placeholder{color:var(--tx2)}
+.st{font-size:11.5px;color:var(--tx2);min-height:30px;display:flex;align-items:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:11px}.bar b{display:block;color:var(--ac);font-size:12px}.bar .o{display:flex;gap:9px;align-items:center;white-space:nowrap}.bar a{color:var(--ac);font-weight:700;cursor:pointer}.bar .dv{width:1px;height:12px;background:var(--dash)}
+.list{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#D63354 transparent;padding-right:3px}
+.row{display:flex;align-items:center;gap:9px;width:100%;height:40px;padding:0 8px;border:1px solid transparent;border-radius:11px;background:none;text-align:left;font-weight:600;font-size:13.5px;margin-bottom:2px}
+.row i{font-style:normal;font-weight:500;color:var(--tx2);width:18px}.row .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.on{background:var(--sel);border-color:var(--dash)}
+.cb{width:14px;height:14px;border-radius:5px;border:1.5px solid var(--dash);flex:none;display:grid;place-items:center;color:#fff;font-size:10px}.cb:not(:empty){background:var(--ac);border-color:var(--ac)}
+.ed{font-size:11px;font-weight:600;color:var(--ac);background:var(--pill);padding:3px 8px;border-radius:99px}
+.save{height:44px;border:0;border-radius:13px;background:var(--ac);color:#fff;font-weight:700;font-size:14px}.save:hover:not(:disabled){background:var(--ach)}.save:disabled{background:var(--pill);color:var(--tx2);cursor:default}
+.none{color:var(--tx2);font-size:12px;padding:8px}
+</style>
+</head>
+<body>
+<div class="pn" id="pn">
+ <div class="hd"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="t"><b id="fn">No folder open</b><span id="fs"></span></div><button class="up" id="up" aria-label="Parent folder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button></div>
+ <input class="q" id="q" placeholder="Filter songs" aria-label="Filter songs">
+ <div class="st" id="st"></div>
+ <div class="list" id="list" role="listbox"></div>
+ <button class="save" id="sv"></button>
+</div>
+<script>
+const T=window.__TAURI__,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const act=o=>T.event.emit('panel-act',o);
+let S={rows:[],sel:0,total:0,edited:0,fn:'No folder open',fs:''};
+function render(){
+ if(S.theme)document.documentElement.dataset.theme=S.theme;
+ $('fn').textContent=S.fn;$('fs').textContent=S.fs;
+ $('st').innerHTML=S.sel?`<div class="bar"><span><b>${S.sel} selected</b>${S.total} songs</span><span class="o"><a data-a="all">Select all</a><i class="dv"></i><a data-a="clr">Clear</a></span></div>`:S.total+' songs'+(S.edited?' · '+S.edited+' edited':'');
+ $('list').innerHTML=S.rows.map(r=>`<button class="row ${r.on?'on':''}" role="option" aria-selected="${r.on}" data-i="${r.i}"><span class="cb">${r.ck?'✓':''}</span><i>${esc(r.track)}</i><span class="t">${esc(r.title)}</span>${r.dirty?'<span class="ed">Edited</span>':''}</button>`).join('')||'<div class="none">No songs to show.</div>';
+ $('sv').disabled=!S.edited;$('sv').textContent=S.edited?`Save all ${S.edited} edited`:'Nothing to save';
+ const on=document.querySelector('.row.on');if(on&&S.keepView!==false)on.scrollIntoView({block:'nearest'})}
+$('list').onclick=e=>{const b=e.target.closest('.row');if(b)act({t:'row',i:+b.dataset.i,shift:e.shiftKey,ctrl:e.ctrlKey||e.metaKey,cb:!!e.target.closest('.cb')})};
+$('st').onclick=e=>{const a=e.target.closest('[data-a]');if(a)act({t:a.dataset.a})};
+$('q').oninput=e=>act({t:'q',v:e.target.value});
+$('sv').onclick=()=>act({t:'save'});$('up').onclick=()=>act({t:'up'});
+document.addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key=='ArrowDown'){e.preventDefault();act({t:'nav',d:1})}if(e.key=='ArrowUp'){e.preventDefault();act({t:'nav',d:-1})}});
+if(T){T.event.listen('panel-state',e=>{S=e.payload;render()});
+ T.event.listen('panel-anim',e=>$('pn').classList.toggle('in',e.payload=='in'));
+ T.event.emit('panel-ready',{})}
+render();
+</script>
+</body>
+</html>

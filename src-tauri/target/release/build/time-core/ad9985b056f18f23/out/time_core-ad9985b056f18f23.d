@@ -1,0 +1,10 @@
+C:\Users\anilbayer\Desktop\tagwave\tagwave\src-tauri\target\release\build\time-core/ad9985b056f18f23\out\time_core-ad9985b056f18f23.d: C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\lib.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\hint.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\unit.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\util.rs
+
+C:\Users\anilbayer\Desktop\tagwave\tagwave\src-tauri\target\release\build\time-core/ad9985b056f18f23\out\libtime_core-ad9985b056f18f23.rlib: C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\lib.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\hint.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\unit.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\util.rs
+
+C:\Users\anilbayer\Desktop\tagwave\tagwave\src-tauri\target\release\build\time-core/ad9985b056f18f23\out\libtime_core-ad9985b056f18f23.rmeta: C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\lib.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\hint.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\unit.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\util.rs
+
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\lib.rs:
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\hint.rs:
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\unit.rs:
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\time-core-0.1.9\src\util.rs:

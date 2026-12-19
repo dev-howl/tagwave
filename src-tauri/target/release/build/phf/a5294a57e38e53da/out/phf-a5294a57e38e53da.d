@@ -1,0 +1,11 @@
+C:\Users\anilbayer\Desktop\tagwave\tagwave\src-tauri\target\release\build\phf/a5294a57e38e53da\out\phf-a5294a57e38e53da.d: C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\lib.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\map.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_map.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_set.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\set.rs
+
+C:\Users\anilbayer\Desktop\tagwave\tagwave\src-tauri\target\release\build\phf/a5294a57e38e53da\out\libphf-a5294a57e38e53da.rlib: C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\lib.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\map.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_map.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_set.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\set.rs
+
+C:\Users\anilbayer\Desktop\tagwave\tagwave\src-tauri\target\release\build\phf/a5294a57e38e53da\out\libphf-a5294a57e38e53da.rmeta: C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\lib.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\map.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_map.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_set.rs C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\set.rs
+
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\lib.rs:
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\map.rs:
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_map.rs:
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\ordered_set.rs:
+C:\Users\anilbayer\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\phf-0.14.0\src\set.rs:

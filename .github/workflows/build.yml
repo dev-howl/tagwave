@@ -1,0 +1,22 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  b:
+    strategy:
+      matrix:
+        include:
+          - {os: windows-latest, target: x86_64-pc-windows-msvc}
+          - {os: windows-11-arm, target: aarch64-pc-windows-msvc}
+          - {os: macos-latest, target: universal-apple-darwin}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: dtolnay/rust-toolchain@stable
+        with: {targets: "aarch64-apple-darwin,x86_64-apple-darwin"}
+      - run: npm install
+      - run: npx tauri icon app-icon.png
+      - run: npx tauri build --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "tagwave-${{ matrix.target }}", path: "src-tauri/target/${{ matrix.target }}/release/bundle/**/*"}
