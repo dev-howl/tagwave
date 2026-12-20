@@ -1,6 +1,6 @@
 {
  "productName": "Tagwave",
- "version": "0.1.0",
+ "version": "0.1.1",
  "identifier": "app.tagwave.desktop",
  "build": {
   "frontendDist": "../dist",
