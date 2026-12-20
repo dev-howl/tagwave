@@ -54,6 +54,7 @@ $('st').onclick=e=>{const a=e.target.closest('[data-a]');if(a)act({t:a.dataset.a
 $('q').oninput=e=>act({t:'q',v:e.target.value});
 $('sv').onclick=()=>act({t:'save'});$('up').onclick=()=>act({t:'up'});
 document.addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key=='ArrowDown'){e.preventDefault();act({t:'nav',d:1})}if(e.key=='ArrowUp'){e.preventDefault();act({t:'nav',d:-1})}});
+document.addEventListener('contextmenu',e=>e.preventDefault());
 if(T){T.event.listen('panel-state',e=>{S=e.payload;render()});
  T.event.listen('panel-anim',e=>$('pn').classList.toggle('in',e.payload=='in'));
  T.event.emit('panel-ready',{})}

@@ -44,7 +44,7 @@ button{cursor:pointer}
 .top .ib{width:40px;height:40px}
 .canvas{display:grid;grid-template-columns:1fr 144px 1fr;grid-template-rows:auto 156.8px;column-gap:16px;row-gap:6.4px;position:relative;margin-top:auto}
 .card{background:var(--card);border:2px solid transparent;border-radius:14.4px;padding:8px 11.2px;display:flex;align-items:center;gap:9.6px;text-align:left;box-shadow:var(--sh);min-width:0;position:relative}
-.card .ic{color:var(--ac);flex:none;display:grid}
+.card .ic{color:var(--ac);flex:none;display:grid}.card>span:not(.ic){min-width:0}
 .card small{display:block;font-size:11.2px;color:var(--tx2)}
 .card b{display:block;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
 .card:hover{transform:translateY(-1px)}
@@ -61,7 +61,7 @@ button{cursor:pointer}
 .cover b{position:relative;font-size:17.3px;line-height:1.1}.cover span{position:relative;font-size:12.1px;font-weight:600;opacity:.9}
 .ed{background:var(--card);border-radius:16px;padding:12.8px;box-shadow:var(--sh)}
 .ed label{font-size:12.1px;color:var(--tx2)}
-.ed input{display:block;width:100%;height:40px;margin:6.4px 0 9.6px;border-radius:11.2px;border:1px solid var(--dash);background:transparent;padding:0 12.8px;font-size:17.3px;font-weight:600}
+.ed input{display:block;width:100%;height:40px;margin:6.4px 0 9.6px;border-radius:11.2px;border:1px solid var(--dash);background:transparent;padding:0 12.8px;font-size:17.3px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9.6px;min-height:35.2px;align-content:flex-start}
 .chip{border:0;border-radius:11.2px;padding:9.6px 12.8px;font-weight:600;font-size:13px;background:var(--pill);color:var(--ac)}
 .chip.on{background:var(--ac);color:#fff}
@@ -176,7 +176,7 @@ $('sa').disabled=!d;$('sa').textContent=d?`Save all ${d} edited`:'Nothing to sav
 function canvas(){if(bulkMode()){canvasB();return}const t=tr[cur].p;
 $('cv').innerHTML=card('title','title')+`<div class="L">${card('artist')}${card('album')}${card('year')}</div><div class="art"><div class="disc"></div><button class="cover" aria-label="Cover art"><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></button></div><div class="R">${card('genre')}${card('track')}${card('composer')}</div>`;paintCover()}
 function editor(){if(bulkMode()){editorB();return}$('es').textContent='Save';$('ei').placeholder='';const t=tr[cur].p,v=t[field];$('el').textContent=lab(field);$('ei').value=v;$('ei').setAttribute('aria-label',lab(field));
-let c=[];if(field=='genre')c=['Hip-Hop','R&B','Rock','Pop','Electronic','Country'];else if(field=='year')c=['2024','2023','2022'];else if(field!='title'&&field!='track')c=[...new Set(tr.map(x=>x.p[field]).filter(Boolean))].slice(0,4);
+let c=[];if(field=='genre')c=['Hip-Hop','R&B','Rock','Pop','Electronic','Country'];else if(field=='year')c=['2024','2023','2022'];else if(field!='title'&&field!='track')c=[...new Set(tr.map(x=>x.p[field]).filter(Boolean))].slice(0,1);
 $('ec').innerHTML=c.map(x=>`<button class="chip ${x==v?'on':''}" data-c="${esc(x)}">${esc(x)}</button>`).join('')}
 function info(){const t=tr[cur];$('inf').innerHTML=`<b>${esc(t.file)}</b> &nbsp;·&nbsp; ${esc(t.info||'ID3v2.4 · 320 kbps · 44.1 kHz').replace(/ · /g,' &nbsp;·&nbsp; ')}`;
 const W=$('wv');if(!W.children.length){const h=[11,18,24,14,27,21,32,13,24,30,16,22,29,19,11,26,32,18,22,14,27,21,10,24,18,13,21,11];W.innerHTML=h.map(x=>`<i style="height:${x}px"></i>`).join('')}
@@ -236,7 +236,7 @@ function editorB(){const sv=bts(),n=sv.length,u=[...new Set(sv.map(t=>t.p[field]
  if(field=='genre')c=['Hip-Hop','R&B','Rock','Pop','Electronic','Country'].map(x=>[x,x]);
  else if(field=='year')c=[yr,yr-1,yr-2].map(x=>[String(x),String(x)]);
  else if(field=='track')c=[['Auto-number from 01','auto:1']];
- else if(field!='title')c=[...new Set(tr.map(x=>x.p[field]).filter(Boolean))].slice(0,4).map(x=>[x,x]);
+ else if(field!='title')c=[...new Set(tr.map(x=>x.p[field]).filter(Boolean))].slice(0,1).map(x=>[x,x]);
  const cur0=field in bulk?bulk[field]:u.length==1?u[0]:null;
  $('ec').innerHTML=c.map(x=>`<button class="chip ${x[1]==cur0?'on':''}" data-c="${esc(x[1])}">${esc(x[0])}</button>`).join('');
  $('es').textContent='Apply to '+n+' songs';$('es').disabled=!Object.keys(bulk).length}
@@ -253,6 +253,7 @@ $('cfa').onclick=()=>{const b={...bulk},ts=bts();$('cf2').hidden=true;bulk={};
  toast(ts.length+' songs updated. Save to write them to the files')};
 $('cfc').onclick=()=>$('cf2').hidden=true;
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('cf2').hidden)$('cf2').hidden=true});
+document.addEventListener('contextmenu',e=>e.preventDefault());
 function all(){if(!tr.length){emptyUI();return}$('ei').disabled=false;$('es').disabled=false;list();canvas();editor();info();uiH();$('ban').hidden=!bulkMode();document.querySelector('.pv').classList.toggle('dim',bulkMode());if(bulkMode())$('es').disabled=!Object.keys(bulk).length}
 function toast(m){$('ts').textContent=m;$('ts').classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>$('ts').classList.remove('s'),1800)}
 function commit(){if(bulkMode()){stageFromInput();openConfirm();return}const v=$('ei').value.trim();if(tr[cur]&&v===String(tr[cur].p[field]))return;snap(tr[cur]);if(field=='track')tr[cur].p.track=v.padStart(2,'0');else tr[cur].p[field]=v;toast(lab(field)+' saved to pending edits');all()}

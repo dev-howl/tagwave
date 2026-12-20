@@ -260,6 +260,10 @@ fn main(){
                 let _=w.show();
                 let _=w.set_focus();
             }
+            if app.state::<PanelOpen>().0.load(Ordering::SeqCst){
+                dock(app);
+                if let Some(p)=app.get_webview_window("panel"){let _=p.show();let _=p.set_focus();}
+            }
         }))
         .plugin(tauri_plugin_dialog::init())
         .manage(Audio(Mutex::new(tx)))
@@ -278,6 +282,10 @@ fn main(){
                             }
                         }
                     }
+                }
+                tauri::WindowEvent::Focused(true)=>{
+                    let app=window.app_handle();
+                    if app.state::<PanelOpen>().0.load(Ordering::SeqCst){dock(app);if let Some(p)=app.get_webview_window("panel"){let _=p.show();}}
                 }
                 tauri::WindowEvent::CloseRequested{..}=>{window.app_handle().exit(0);}
                 _=>{}
