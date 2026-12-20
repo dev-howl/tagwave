@@ -53,11 +53,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: release-assets
-          merge-multiple: true
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mapfile -d '' assets < <(find release-assets -type f -print0)
+          mkdir packaged
+          while IFS= read -r -d '' dir; do
+            name="$(basename "$dir")"
+            (cd "$dir" && zip -q -r "$GITHUB_WORKSPACE/packaged/${name}.zip" .)
+          done < <(find release-assets -mindepth 1 -maxdepth 1 -type d -print0)
+          mapfile -d '' assets < <(find packaged -type f -print0)
           test "${#assets[@]}" -gt 0
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release delete "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --yes
